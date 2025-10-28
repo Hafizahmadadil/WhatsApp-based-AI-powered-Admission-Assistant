@@ -67,8 +67,7 @@ Students can simply send their questions via WhatsApp, and the system intelligen
 
 ## 📁 Files Included
 
-- `WhatsApp-based AI-powered Admission Assistant.json` — n8n workflow file  
-- `screenshots/` — workflow design and setup images  
+- `WhatsApp-based AI-powered Admission Assistant.json` — n8n workflow file 
 - `README.md` — documentation file (this one!)
 
 ---
@@ -80,15 +79,6 @@ AI/Automation Enthusiast | Instructor | Lifelong Learner
 📍 Jampur, Punjab, Pakistan  
 📧 [ahmad.adil.gudgk@gmail.com](mailto:ahmad.adil.gudgk@gmail.com)  
 🔗 [LinkedIn Profile](https://www.linkedin.com/in/hafizahmadadildurrani)  
-
----
-
-## 🙏 Acknowledgment
-
-Special thanks to **Respected Zafar Iqbal sb** for his continuous mentorship and guidance.  
-Your feedback, sir, always inspires improvement and excellence. 🌸  
-
-> “Your insights always help me improve the next version, sir.”  
 
 ---
 
@@ -105,11 +95,5 @@ If you have ideas to improve the architecture, optimize retrieval, or enhance th
 
 `AI Automation` `n8n` `Google Gemini` `WhatsApp API` `Supabase` `Postgres` `RAG` `Chatbot` `Education Tech` `Student Support`
 
----
 
-## 📜 License
-
-This project is released under the [MIT License](LICENSE).
-
----
 
