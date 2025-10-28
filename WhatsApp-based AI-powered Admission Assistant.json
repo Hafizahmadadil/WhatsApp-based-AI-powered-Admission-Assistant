@@ -1,0 +1,540 @@
+{
+  "name": "WhatsApp-based AI-powered Admission Assistant",
+  "nodes": [
+    {
+      "parameters": {
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "value": "1cewQ4dZc7NsgEH_erDwOZKt-EQ42vM7gei4GUsq1tLA",
+          "mode": "list",
+          "cachedResultName": "Admission Guide",
+          "cachedResultUrl": "https://docs.google.com/document/d/1cewQ4dZc7NsgEH_erDwOZKt-EQ42vM7gei4GUsq1tLA/edit?usp=drivesdk"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        496,
+        0
+      ],
+      "id": "264b9f07-5005-469f-98d1-211b000f05b0",
+      "name": "Download Admission guide file",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "laOto5ighnlR4Ida",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "value": "1DkTXpp_FIxIfJKjc_0lNIvwbFNLN158n",
+          "mode": "list",
+          "cachedResultName": "CCA Curriculum.pdf",
+          "cachedResultUrl": "https://drive.google.com/file/d/1DkTXpp_FIxIfJKjc_0lNIvwbFNLN158n/view?usp=drivesdk"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        -96,
+        0
+      ],
+      "id": "b9ba43c1-b73e-4214-94c3-644993e5481b",
+      "name": "Download CCA Curriculum file",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "laOto5ighnlR4Ida",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "value": "1dMUJBUPJ4_3biJ75ODmtZLsxgXhekUl6",
+          "mode": "list",
+          "cachedResultName": "Computer Operator Curriculum .pdf",
+          "cachedResultUrl": "https://drive.google.com/file/d/1dMUJBUPJ4_3biJ75ODmtZLsxgXhekUl6/view?usp=drivesdk"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        96,
+        0
+      ],
+      "id": "529e3a5b-d081-4648-84a8-c6749543af9e",
+      "name": "Download Computer operator curriculum file",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "laOto5ighnlR4Ida",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "insert",
+        "tableName": {
+          "__rl": true,
+          "value": "documents",
+          "mode": "list",
+          "cachedResultName": "documents"
+        },
+        "embeddingBatchSize": 100,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreSupabase",
+      "typeVersion": 1.3,
+      "position": [
+        -32,
+        240
+      ],
+      "id": "b2252743-0734-49af-9320-98de734cc292",
+      "name": "Supabase Vector Store",
+      "credentials": {
+        "supabaseApi": {
+          "id": "zhBYt9jq6Dn2afK0",
+          "name": "Supabase account 2"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.embeddingsGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        -32,
+        432
+      ],
+      "id": "76bb6648-90f3-418f-8331-d92abd8c7228",
+      "name": "Embeddings Google Gemini",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "q85gX5F5SAbFMRQx",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "dataType": "binary",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
+      "typeVersion": 1.1,
+      "position": [
+        320,
+        432
+      ],
+      "id": "c34744da-b561-4a92-ade2-f00c1258c8a2",
+      "name": "Default Data Loader"
+    },
+    {
+      "parameters": {
+        "updates": [
+          "messages"
+        ],
+        "options": {}
+      },
+      "type": "n8n-nodes-base.whatsAppTrigger",
+      "typeVersion": 1,
+      "position": [
+        -288,
+        672
+      ],
+      "id": "529e2a7f-d318-47f8-b90b-d544a6aad88a",
+      "name": "WhatsApp Trigger1",
+      "webhookId": "85f1bd98-7d45-4969-af48-bb035fe83183",
+      "credentials": {
+        "whatsAppTriggerApi": {
+          "id": "fjxiR6reBexdwhLw",
+          "name": "WhatsApp OAuth account 2"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -304,
+        0
+      ],
+      "id": "4ab54402-99b1-4037-af83-468d83861922",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.messages[0].text.body }}",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        -112,
+        672
+      ],
+      "id": "6ddc0747-162a-45b6-82b8-64cffe27c2d6",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        -176,
+        880
+      ],
+      "id": "0ac10bb5-224f-4932-9a13-608303df0497",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "q85gX5F5SAbFMRQx",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "retrieve-as-tool",
+        "toolDescription": "Retrieve answer for query from chat input",
+        "tableName": {
+          "__rl": true,
+          "value": "documents",
+          "mode": "list",
+          "cachedResultName": "documents"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreSupabase",
+      "typeVersion": 1.3,
+      "position": [
+        224,
+        880
+      ],
+      "id": "08df7fc4-3f3a-4769-949c-9043c6e1a792",
+      "name": "Supabase Vector Store1",
+      "credentials": {
+        "supabaseApi": {
+          "id": "zhBYt9jq6Dn2afK0",
+          "name": "Supabase account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $workflow.id }}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryPostgresChat",
+      "typeVersion": 1.3,
+      "position": [
+        -16,
+        880
+      ],
+      "id": "a6bf01c8-b897-4e9a-ba49-2a7f256c1fea",
+      "name": "Postgres Chat Memory",
+      "credentials": {
+        "postgres": {
+          "id": "N4Sc3heNdfw1dkyC",
+          "name": "Postgres account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "send",
+        "phoneNumberId": "837721779419949",
+        "recipientPhoneNumber": "={{ $('WhatsApp Trigger1').item.json.contacts[0].wa_id }}",
+        "textBody": "={{ $json.output }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1.1,
+      "position": [
+        304,
+        672
+      ],
+      "id": "a8b47d32-79ae-4c42-88fc-2904d7e0441a",
+      "name": "Send message",
+      "webhookId": "a784174e-48d3-4f73-b4bf-822ece13c424",
+      "credentials": {
+        "whatsAppApi": {
+          "id": "MLj0pm4pLPx3dc5o",
+          "name": "WhatsApp permanent access token"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## First Step:\n### Create A RAG Pipeline",
+        "height": 656,
+        "width": 1280,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -624,
+        -48
+      ],
+      "id": "ca84fdcc-c5cc-41cb-bb94-a663e5396116",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "## Second Step\n### Create a WhatsApp Agent for Query",
+        "height": 464,
+        "width": 1296,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -624,
+        656
+      ],
+      "id": "0783f1ad-1afd-4214-b0c2-ca1c7f4b0997",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "value": "1Zv84kXX8e6F6MRHNShdX8gX-TH84IJdU",
+          "mode": "list",
+          "cachedResultName": "IT Assistant Curriculum.pdf",
+          "cachedResultUrl": "https://drive.google.com/file/d/1Zv84kXX8e6F6MRHNShdX8gX-TH84IJdU/view?usp=drivesdk"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        304,
+        0
+      ],
+      "id": "04b8d245-9b1a-4e94-a3d0-a12b03d1b3ea",
+      "name": "Download file",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "laOto5ighnlR4Ida",
+          "name": "Google Drive account"
+        }
+      }
+    }
+  ],
+  "pinData": {
+    "WhatsApp Trigger1": [
+      {
+        "json": {
+          "messaging_product": "whatsapp",
+          "metadata": {
+            "display_phone_number": "15556477226",
+            "phone_number_id": "837721779419949"
+          },
+          "contacts": [
+            {
+              "profile": {
+                "name": "Hafiz Ahmad Adil Durrani"
+              },
+              "wa_id": "923336491617"
+            }
+          ],
+          "messages": [
+            {
+              "from": "923336491617",
+              "id": "wamid.HBgMOTIzMzM2NDkxNjE3FQIAEhggQUM3RDBBODlDNzQ2QUY1QTBCNjc5M0JFRUMwMTQ3NEMA",
+              "timestamp": "1761632692",
+              "text": {
+                "body": "When admissions starts"
+              },
+              "type": "text"
+            }
+          ],
+          "field": "messages"
+        }
+      }
+    ]
+  },
+  "connections": {
+    "Download CCA Curriculum file": {
+      "main": [
+        [
+          {
+            "node": "Download Computer operator curriculum file",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Supabase Vector Store",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download Computer operator curriculum file": {
+      "main": [
+        [
+          {
+            "node": "Supabase Vector Store",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Download file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download Admission guide file": {
+      "main": [
+        [
+          {
+            "node": "Supabase Vector Store",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings Google Gemini": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Supabase Vector Store",
+            "type": "ai_embedding",
+            "index": 0
+          },
+          {
+            "node": "Supabase Vector Store1",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Default Data Loader": {
+      "ai_document": [
+        [
+          {
+            "node": "Supabase Vector Store",
+            "type": "ai_document",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Download CCA Curriculum file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "WhatsApp Trigger1": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Supabase Vector Store1": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Postgres Chat Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Send message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download file": {
+      "main": [
+        [
+          {
+            "node": "Download Admission guide file",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Supabase Vector Store",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "3aa4f480-15e8-42d7-8bba-b6eed2f86831",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "753353ac07b13689de1d95a72cd6a59150c954e2426e6a4b2a35e41d70b4cf44"
+  },
+  "id": "MwcbMhDHASg4Xv2T",
+  "tags": []
+}
